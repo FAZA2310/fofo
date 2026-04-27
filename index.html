@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Boukhedra Mine Cafe – The official community café platform for members, news, announcements, and engagement." />
+  <title id="pageTitle">Boukhedra Mine Cafe | Community Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="nav-logo" id="navLogoContainer">☕</div>
+        <span id="brandNameDisplay" class="editable-field" data-field="pageName">Boukhedra Mine Cafe</span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="news.html" class="nav-link" data-i18n="nav_news">News</a>
+        <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+        <a href="documents.html" class="nav-link" data-i18n="nav_docs">Documents</a>
+        <a href="discussion.html" class="nav-link" data-i18n="nav_discussions">Discussions</a>
+        <a href="chess.html" class="nav-link" data-i18n="nav_chess">♟ Chess Room</a>
+        <a href="members.html" class="nav-link nav-member-only" style="display:none" data-i18n="nav_members">الأعضاء</a>
+        
+      </div>
+      <div class="nav-actions">
+        <div id="navGuestActions">
+          <a href="join.html" class="btn btn-outline">طلب انضمام</a>
+          <a href="login.html" class="btn btn-primary">تسجيل الدخول</a>
+        </div>
+        <div id="navMemberActions" style="display:none">
+          <a href="chat.html" class="btn btn-outline" id="chatBtn">💬 Chat</a>
+          <div class="nav-profile" id="navProfile">
+            <img src="assets/default-avatar.png" alt="Profile" id="navAvatar" class="nav-avatar" />
+            <span id="navUsername">Member</span>
+            <div class="nav-dropdown" id="navDropdown">
+              <a href="profile.html">ملفي الشخصي</a>
+              <a href="post.html" id="postLink">نشر محتوى</a>
+              <a href="admin.html" id="adminLink" style="display:none">⚙ لوحة الإدارة</a>
+              <hr />
+              <a href="#" onclick="logout()">تسجيل الخروج</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- PAGE COVER — Upload Image or Video (فيسبوك-style) -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="page-cover" id="pageCover">
+    <div class="cover-media-wrapper" id="coverMediaWrapper">
+      <!-- Uploaded media renders here -->
+      <div class="cover-placeholder" id="coverPlaceholder">
+        <div class="cover-placeholder-inner">
+          <div class="cover-placeholder-icon">🏔</div>
+          <p>Boukhedra Mine Cafe</p>
+          <span>أضف صورة غلاف أو فيديو لتخصيص صفحتك</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload controls (visible to admins / authorized members) -->
+    <div class="cover-upload-bar" id="coverUploadBar">
+      <label class="cover-upload-btn" for="coverFileInput" title="Upload cover image or video">
+        📷 الجهاز
+        <input type="file" id="coverFileInput" accept="image/*,video/*" style="display:none" />
+      </label>
+      <button class="cover-upload-btn" id="coverUrlBtn" title="Upload from URL">🔗 رابط</button>
+      <button class="cover-upload-btn" id="removeCoverBtn" style="display:none">🗑 إزالة</button>
+    </div>
+
+    <!-- Page identity strip -->
+    <div class="cover-identity">
+      <div class="cover-avatar-wrapper">
+        <label for="ownerImageInput" class="cover-avatar-upload" title="Update Owner Image">
+          <div class="cover-avatar" id="coverAvatarContainer">☕</div>
+          <div class="camera-icon-overlay" id="cameraIconOverlay" style="display:none">📷</div>
+        </label>
+        <input type="file" id="ownerImageInput" accept="image/*" style="display:none" />
+      </div>
+      <div class="cover-info">
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <h1 class="cover-page-name editable-field" id="coverPageName" data-field="pageName">Boukhedra Mine Cafe</h1>
+          <button class="owner-edit-btn" data-target="pageName" id="editPageNameBtn" style="display:none" title="Edit page name">✏️</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <p class="cover-tagline" id="coverTagline" data-field="pageTagline">Community · الأعضاء-Only Hub · Est. 2026</p>
+          <button class="owner-edit-btn" data-target="pageTagline" id="editTaglineBtn" style="display:none" title="Edit tagline">✏️</button>
+        </div>
+      </div>
+      <!-- Invite friends button -->
+      <button class="btn btn-invite" id="inviteBtn">
+        <span>🤝</span> دعوة الأصدقاء
+      </button>
+    </div>
+  </section>
+
+  <!-- Announcements Banner (PINK) -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-inner">
+      <span class="announcement-label" data-i18n="latest_announcement">📢 LATEST</span>
+      <div class="announcement-ticker" id="announcementTicker" data-field="bannerText">
+        مرحباً بكم في منصة مجتمع مقهى منجم بوخضرة!
+      </div>
+      <!-- Owner-only edit pencil injected by JS -->
+      <button class="owner-edit-btn" data-target="bannerText" id="editBannerBtn" style="display:none" title="Edit banner text">✏️</button>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <section class="section features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="features_title">Community Features</h2>
+        <p class="section-subtitle" data-i18n="features_subtitle">Everything you need to stay connected with the Boukhedra Mine Cafe community</p>
+      </div>
+      <div class="features-grid">
+        <a href="news.html" class="feature-card">
+          <div class="feature-icon">📰</div>
+          <h3>الأخبار والتحديثات</h3>
+          <p>الإعلانات الرسمية وتحديثات الأحداث والتغطية الإعلامية من المنجم.</p>
+          <span class="feature-link">اقرأ المزيد ←</span>
+        </a>
+        <a href="gallery.html" class="feature-card">
+          <div class="feature-icon">🖼</div>
+          <h3>معرض الصور</h3>
+          <p>تصفح وشارك الصور المتعلقة بالمنجم وأحداث المجتمع.</p>
+          <span class="feature-link">عرض المعرض ←</span>
+        </a>
+        <a href="documents.html" class="feature-card">
+          <div class="feature-icon">📁</div>
+          <h3>مركز المستندات</h3>
+          <p>الوصول إلى المستندات الهامة وإرشادات السلامة والتقارير الرسمية.</p>
+          <span class="feature-link">تصفح المستندات ←</span>
+        </a>
+        <a href="discussion.html" class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>لوحة النقاش</h3>
+          <p>شارك في نقاشات المجتمع وشارك أفكارك.</p>
+          <span class="feature-link">انضم للنقاش ←</span>
+        </a>
+        <a href="chat.html" class="feature-card feature-member">
+          <div class="feature-badge">الأعضاء Only</div>
+          <div class="feature-icon">🔐</div>
+          <h3>الدردشة الحية</h3>
+          <p>مراسلة فورية ومحادثات خاصة مع الأعضاء.</p>
+          <span class="feature-link">ادخل الدردشة ←</span>
+        </a>
+        <a href="post.html" class="feature-card feature-member">
+          <div class="feature-badge">الأعضاء Only</div>
+          <div class="feature-icon">✍</div>
+          <h3>نشر محتوى</h3>
+          <p>شارك التحديثات والنقاشات والملفات مع المجتمع.</p>
+          <span class="feature-link">إنشاء منشور ←</span>
+        </a>
+        <a href="chess.html" class="feature-card feature-chess">
+          <div class="feature-badge feature-badge-open">مفتوح للجميع</div>
+          <div class="feature-icon">♟</div>
+          <h3>Chess Room</h3>
+          <p>العب الشطرنج المباشر ودردش مع الأعضاء والزوار في نفس الوقت.</p>
+          <span class="feature-link">العب الآن ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Preview -->
+  <section class="section news-preview-section">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="section-title" data-i18n="news_title">Latest News</h2>
+        <a href="news.html" class="btn btn-outline btn-sm" data-i18n="news_btn_all">View All</a>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <div class="news-skeleton"></div>
+        <div class="news-skeleton"></div>
+        <div class="news-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Stats Section -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" id="statالأعضاء">0</div>
+          <div class="stat-label">الأعضاء النشطون</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statPosts">0</div>
+          <div class="stat-label">منشورات المجتمع</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="statDocs">0</div>
+          <div class="stat-label">مستندات السلامة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">دعم مباشر</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Section -->
+  <section class="section join-section" id="joinSection">
+    <div class="container">
+      <div class="join-card">
+        <div class="join-content">
+          <h2 data-i18n="join_title">Join the Community</h2>
+          <p data-i18n="join_subtitle">Request membership to access exclusive member features including live chat, content posting, and more.</p>
+          <a href="join.html" class="btn btn-primary btn-lg" id="joinSectionBtn" data-i18n="hero_btn_join">طلب انضمام</a>
+        </div>
+        <div class="join-illustration">☕🏔🤝</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">☕ Boukhedra Mine Cafe</div>
+          <p>Official community café platform for the Boukhedra mining community. Secure, connected, and always informed.</p>
+        </div>
+        <div class="footer-links">
+          <h4>التنقل</h4>
+          <a href="index.html">Home</a>
+          <a href="news.html">News</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="documents.html">Documents</a>
+          <a href="discussion.html">Discussions</a>
+        </div>
+        <div class="footer-links">
+          <h4>الأعضاء</h4>
+          <a href="join.html">طلب انضمام</a>
+          <a href="login.html">تسجيل الدخول</a>
+          <a href="chat.html">الدردشة الحية</a>
+          <a href="post.html">نشر محتوى</a>
+        </div>
+        <div class="footer-contact">
+          <h4>الأمان</h4>
+          <p>🔒 جميع البيانات مشفرة ومخزنة بأمان.</p>
+          <p>🛡 تطبق هذه المنصة معايير الأمان الصناعية.</p>
+        </div>
+      </div>
+
+      <!-- Owner credit -->
+      <div class="footer-owner">
+        <span class="footer-owner-label">مالك الصفحة</span>
+        <span class="footer-owner-name" id="footerOwnerName" data-field="ownerName">⛏ Boukhedra Mine Cafe Administration</span>
+        <button class="owner-edit-btn" data-target="ownerName" id="editOwnerNameBtn" style="display:none" title="Edit owner name">✏️</button>
+        <span class="footer-owner-note" id="footerOwnerNote" data-field="ownerNote">تتم مراجعة جميع الدعوات والعضويات والموافقة عليها من قبل مالك الصفحة أو الأعضاء المصرح لهم.</span>
+        <button class="owner-edit-btn" data-target="ownerNote" id="editOwnerNoteBtn" style="display:none" title="Edit owner note">✏️</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Boukhedra Mine Cafe Community. All rights reserved.</p>
+        <p>صُنع بعناية لمجتمع التعدين.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- OWNER INLINE EDIT MODAL -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="modal-backdrop" id="ownerEditModal" aria-modal="true" role="dialog" aria-label="Edit Page Text">
+    <div class="modal-box" style="max-width:440px">
+      <button class="modal-close" id="ownerEditModalClose" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon">✏️</div>
+        <h2 id="ownerEditModalTitle">تعديل النص</h2>
+        <p>هذا التغيير متاح فقط لـ <strong>مالك الصفحة</strong>.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="ownerEditLabel">القيمة</label>
+        <textarea class="form-textarea" id="ownerEditInput" rows="3" style="resize:vertical"></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end">
+        <button class="btn btn-outline" id="ownerEditإلغاءBtn">إلغاء</button>
+        <button class="btn btn-primary" id="ownerEditحفظBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- INVITE FRIENDS MODAL -->
+  <!-- ══════════════════════════════════════ -->
+  <div class="modal-backdrop" id="inviteModal" aria-modal="true" role="dialog" aria-label="دعوة الأصدقاء">
+    <div class="modal-box invite-modal-box">
+      <button class="modal-close" id="inviteModalClose" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon">🤝</div>
+        <h2>دعوة الأصدقاء</h2>
+        <p>شارك مقهى منجم بوخضرة مع جهات اتصالك. تتم مراجعة جميع طلبات الانضمام قبل منح الوصول.</p>
+      </div>
+
+      <!-- Approval notice -->
+      <div class="invite-approval-notice">
+        <span class="approval-badge">🔒 الموافقة مطلوبة</span>
+        <span>يجب على الأصدقاء المدعوين تقديم طلب والحصول على موافقة مالك الصفحة قبل الانضمام.</span>
+      </div>
+
+      <!-- Share link -->
+      <div class="invite-link-row">
+        <input type="text" id="inviteLinkInput" class="invite-link-input" readonly value="" />
+        <button class="btn btn-primary" id="copyLinkBtn">نسخ الرابط</button>
+      </div>
+      <p id="copyConfirm" class="copy-confirm" style="display:none">✅ تم نسخ الرابط!</p>
+
+      <!-- Social platform buttons -->
+      <div class="invite-platforms">
+        <p class="invite-platforms-label">مشاركة عبر</p>
+        <div class="platform-grid">
+          <a id="shareواتساب" class="platform-btn platform-whatsapp" href="#" target="_blank" rel="noopener">
+            <span class="platform-icon">💬</span>
+            <span>واتساب</span>
+          </a>
+          <a id="shareفيسبوك" class="platform-btn platform-facebook" href="#" target="_blank" rel="noopener">
+            <span class="platform-icon">📘</span>
+            <span>فيسبوك</span>
+          </a>
+          <a id="shareتيليجرام" class="platform-btn platform-telegram" href="#" target="_blank" rel="noopener">
+            <span class="platform-icon">✈️</span>
+            <span>تيليجرام</span>
+          </a>
+          <a id="shareTwitter" class="platform-btn platform-twitter" href="#" target="_blank" rel="noopener">
+            <span class="platform-icon">🐦</span>
+            <span>تويتر / X</span>
+          </a>
+          <a id="shareالبريد" class="platform-btn platform-email" href="#" target="_blank" rel="noopener">
+            <span class="platform-icon">📧</span>
+            <span>البريد</span>
+          </a>
+          <button class="platform-btn platform-sms" id="shareرسالة قصيرة">
+            <span class="platform-icon">📱</span>
+            <span>رسالة قصيرة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

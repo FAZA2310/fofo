@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Secure real-time chat for Boukhedra Mine community members." />
+  <title>Chat | Boukhedra Mine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/wevo-chat.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-logo">⛏</div><span>Boukhedra Mine</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="news.html" class="nav-link" data-i18n="nav_news">News</a>
+        <a href="chat.html" class="nav-link active" data-i18n="nav_chat">Chat</a>
+      </div>
+      <div class="nav-actions">
+        <div id="navGuestActions"><a href="login.html" class="btn btn-primary">تسجيل الدخول</a></div>
+        <div id="navMemberActions" style="display:none">
+          <div class="nav-profile" id="navProfile">
+            <img src="assets/default-avatar.png" id="navAvatar" class="nav-avatar" alt="Profile" />
+            <span id="navUsername">Member</span>
+            <div class="nav-dropdown">
+              <a href="profile.html">ملفي الشخصي</a>
+              <a href="admin.html" id="adminLink" style="display:none">⚙ لوحة الإدارة</a>
+              <hr/><a href="#" onclick="logout()">تسجيل الخروج</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="chat-layout">
+    <!-- Sidebar -->
+    <aside class="chat-sidebar">
+      <div class="chat-sidebar-header">💬 الدردشة والبث</div>
+      <div class="chat-sidebar-search">
+        <input type="text" placeholder="البحث عن غرف..." id="roomSearch" />
+      </div>
+
+      <!-- WEVO Live Streams Section -->
+      <div class="wevo-streams">
+        <div class="wevo-streams-title">🔴 بث مباشر</div>
+        <div class="wevo-stream-list">
+          <div class="wevo-stream-item">
+            <div class="wevo-stream-avatar">
+              <img src="assets/default-avatar.png" alt="Streamer">
+              <span class="wevo-stream-badge">LIVE</span>
+            </div>
+            <div class="wevo-stream-name">أحمد</div>
+          </div>
+          <div class="wevo-stream-item">
+            <div class="wevo-stream-avatar">
+              <img src="assets/default-avatar.png" alt="Streamer">
+              <span class="wevo-stream-badge">LIVE</span>
+            </div>
+            <div class="wevo-stream-name">منجم بوخضرة</div>
+          </div>
+          <div class="wevo-stream-item" style="opacity: 0.5;">
+            <div class="wevo-stream-avatar" style="border-color: var(--wevo-border);">
+              <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#fff;">+</div>
+            </div>
+            <div class="wevo-stream-name">بدء بث</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-rooms" id="chatRooms">
+        <div class="chat-room-item active" onclick="switchRoom('general', this)">
+          <div class="room-icon">🌐</div>
+          <div>
+            <div class="room-name">عام</div>
+            <div class="room-last">دردشة المجتمع</div>
+          </div>
+        </div>
+        <div class="chat-room-item" onclick="switchRoom('safety', this)">
+          <div class="room-icon">🛡</div>
+          <div>
+            <div class="room-name">السلامة</div>
+            <div class="room-last">نقاشات السلامة</div>
+          </div>
+        </div>
+        <div class="chat-room-item" onclick="switchRoom('events', this)">
+          <div class="room-icon">📅</div>
+          <div>
+            <div class="room-name">الفعاليات</div>
+            <div class="room-last">الأحداث القادمة</div>
+          </div>
+        </div>
+        <div style="padding:0.75rem;border-top:1px solid var(--wevo-border);margin-top:0.5rem">
+          <div class="admin-sidebar-label" style="color:var(--wevo-text-muted);font-size:0.85rem;margin-bottom:0.5rem;font-weight:700;">الرسائل الخاصة</div>
+          <div id="dmList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main chat -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="room-icon" id="activeRoomIcon">🌐</div>
+          <div>
+            <div class="chat-header-title" id="activeRoomTitle">General</div>
+            <div class="chat-header-sub" id="activeRoomSub"><span class="online-dot"></span>الأعضاء online</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn btn-sm btn-outline" onclick="clearMessages()" title="Clear local history">🗑</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-input-area">
+        <div style="display:flex;flex-direction:column;flex:1;gap:0.5rem">
+          <div style="display:flex;gap:0.5rem">
+            <button class="post-toolbar-btn" onclick="insertEmoji('😄')" title="Emoji">😄</button>
+            <button class="post-toolbar-btn" onclick="insertEmoji('👍')" title="Thumbs up">👍</button>
+            <button class="post-toolbar-btn" onclick="insertEmoji('⛏')" title="Pickaxe">⛏</button>
+            <button class="post-toolbar-btn" onclick="insertEmoji('🏔')" title="Mountain">🏔</button>
+            <button class="post-toolbar-btn" onclick="insertEmoji('✅')" title="Check">✅</button>
+            <button class="post-toolbar-btn" onclick="insertEmoji('❗')" title="Alert">❗</button>
+          </div>
+          <textarea
+            class="chat-input"
+            id="chatInput"
+            placeholder="اكتب رسالة... (Enter للإرسال، Shift+Enter لسطر جديد)"
+            rows="1"
+          ></textarea>
+        </div>
+        <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

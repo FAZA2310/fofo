@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Request membership to the Boukhedra Mine Community Platform." />
+  <title>Join | Boukhedra Mine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-logo">⛏</div><span>Boukhedra Mine</span></a>
+      <div class="nav-actions">
+        <div id="navGuestActions">
+          <a href="join.html" class="btn btn-outline" data-i18n="hero_btn_join">طلب انضمام</a>
+          <a href="login.html" class="btn btn-primary" data-i18n="hero_btn_login">تسجيل الدخول</a>
+        </div>
+        <div id="navMemberActions" style="display:none">
+          <div class="nav-profile" id="navProfile">
+            <img src="assets/default-avatar.png" id="navAvatar" class="nav-avatar" alt="Profile" />
+            <span id="navUsername">Member</span>
+            <div class="nav-dropdown"><a href="profile.html">ملفي الشخصي</a><hr/><a href="#" onclick="logout()">تسجيل الخروج</a></div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-page" style="padding-top:100px;align-items:flex-start">
+    <div class="auth-card" style="max-width:560px">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">🤝</div>
+        <h2 data-i18n="auth_join_title">Request الأعضاءhip</h2>
+        <p data-i18n="auth_join_subtitle">Join the Boukhedra Mine community. Your request will be reviewed by the administrator.</p>
+      </div>
+
+      <div id="joinAlert"></div>
+
+      <form id="joinForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="joinName">Full Name *</label>
+          <input type="text" class="form-input" id="joinName" placeholder="Your full name" required />
+          <span class="form-error" id="nameErr"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="joinالبريد">البريد Address *</label>
+          <input type="email" class="form-input" id="joinالبريد" placeholder="you@example.com" required />
+          <span class="form-error" id="emailErr"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="joinPassword">Choose Password *</label>
+          <input type="password" class="form-input" id="joinPassword" placeholder="At least 8 characters" required />
+          <span class="form-hint">Min 8 characters with letters and numbers.</span>
+          <span class="form-error" id="pwErr"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="joinMessage">Message to Admin (optional)</label>
+          <textarea class="form-textarea" id="joinMessage" placeholder="Tell us who you are and why you'd like to join…" rows="3"></textarea>
+        </div>
+
+        <div style="background:rgba(201,162,39,0.06);border:1px solid rgba(201,162,39,0.2);border-radius:var(--radius);padding:1rem;margin-bottom:1.5rem;font-size:0.85rem;color:var(--text-muted)">
+          🔒 Your information is encrypted and will only be used for membership verification.
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="joinBtn">Submit Request</button>
+      </form>
+
+      <div class="auth-footer" style="margin-top:1.5rem">
+        Already a member? <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (user) { window.location.href = 'index.html'; return; }
+
+      const form = document.getElementById('joinForm');
+      const alertBox = document.getElementById('joinAlert');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('joinName').value.trim();
+        const email = document.getElementById('joinالبريد').value.trim();
+        const password = document.getElementById('joinPassword').value;
+        const message = document.getElementById('joinMessage').value.trim();
+
+        // Clear errors
+        ['nameErr','emailErr','pwErr'].forEach(id => document.getElementById(id).textContent = '');
+        alertBox.innerHTML = '';
+
+        let valid = true;
+        if (!name) { document.getElementById('nameErr').textContent = 'Name is required.'; valid = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('emailErr').textContent = 'Valid email is required.'; valid = false; }
+        if (!password || password.length < 8) { document.getElementById('pwErr').textContent = 'Password must be at least 8 characters.'; valid = false; }
+        if (!valid) return;
+
+        const btn = document.getElementById('joinBtn');
+        btn.textContent = 'Submitting…'; btn.disabled = true;
+
+        setTimeout(() => {
+          const result = register(name, email, password, message);
+          btn.textContent = 'Submit Request'; btn.disabled = false;
+          if (result.success) {
+            form.style.display = 'none';
+            alertBox.innerHTML = `
+              <div class="alert alert-success" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
+                <strong>✅ Request Submitted!</strong>
+                <span>Your membership request has been received. The administrator will review your request and notify you via email. Once approved, you can log in with your credentials.</span>
+              </div>
+              <div style="text-align:center;margin-top:1.5rem"><a href="index.html" class="btn btn-outline">← Back to Home</a></div>
+            `;
+          } else {
+            alertBox.innerHTML = `<div class="alert alert-error">⚠ ${result.error}</div>`;
+          }
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>
